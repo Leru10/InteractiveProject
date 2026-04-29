@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Chloe</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .container {
+      max-width: 400px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .yes { background: #4CAF50; color: white; }
+    .no { background: #f44336; color: white; }
+    img {
+      margin-top: 20px;
+      width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="start">
+  <h2>Tap to reveal</h2>
+</div>
+
+<div class="container" id="main" style="display:none;">
+  <h1>For Chloe</h1>
+  <p>Are you okay today?</p>
+  <button class="yes" onclick="yesClick()">Yes</button>
+  <button class="no" onclick="noClick()">No</button>
+</div>
+
+<div class="container" id="response" style="display:none;"></div>
+
+<script>
+  document.getElementById("start").onclick = function() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  };
+
+  function yesClick() {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("response").style.display = "block";
+    document.getElementById("response").innerHTML =
+      "<h2>Good 😊 just checking on you</h2>";
+  }
+
+  function noClick() {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("response").style.display = "block";
+    document.getElementById("response").innerHTML =
+      "<h2> See, didnt talk to me thats why..😅</h2>" +
+      "<img src='https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWpqOGJ0dG5jb3hkZ3k4NzkxYTRkdW5wbjlhbHI1NGVqZHhrNm53biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZAaaCK5RhUWxG/giphy.gif' />";
+  }
+</script>
+
+</body>
+</html>
